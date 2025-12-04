@@ -36,6 +36,31 @@ A statistical experiment to validate the core hypothesis without using "Black Bo
     * Visualizes class separation using density plots.
     * Determines the optimal manual threshold for classification.
 
+### 4. Machine Learning Model Training (`model_training.ipynb`)
+A comprehensive notebook for training and evaluating multiple machine learning models to classify walking conditions.
+* **Input:** `all_features.csv` (26 features) and `features_selected.csv` (16 features).
+* **Output:** Trained models, performance metrics, and visualizations comparing both feature sets.
+* **Models Trained:**
+    * Random Forest Classifier
+    * Gradient Boosting Classifier
+    * Support Vector Machine (SVM)
+    * Logistic Regression
+    * K-Nearest Neighbors (KNN)
+* **Key Features:**
+    * **Subject-Level Splitting:** Uses subject-level train/test split to prevent data leakage (ensures same subject doesn't appear in both train and test sets).
+    * **Feature Scaling:** Applies StandardScaler for models that require normalized features (SVM, Logistic Regression, KNN).
+    * **Comprehensive Evaluation:**
+        * Accuracy, Precision, Recall, F1-Score
+        * ROC-AUC scores
+        * 5-fold Cross-Validation
+        * Confusion matrices
+    * **Visualizations:**
+        * Accuracy comparison charts (All Features vs Selected Features)
+        * Confusion matrices for best models
+        * ROC curves for all models
+        * Feature importance plots (Random Forest)
+    * **Results Comparison:** Side-by-side comparison of model performance on both feature sets to determine which feature set yields better classification results.
+
 ---
 
 ## How to Generate the Data
@@ -73,3 +98,4 @@ To generate `features_selected.csv`, run the engineering script.
     * Run `data_processing.ipynb` to clean raw data.
     * Run `feature_engineering.ipynb` to create the dataset.
     * Run `manual_experiment.ipynb` to see statistical validation.
+    * Run `model_training.ipynb` to train and evaluate machine learning models on both feature sets.
