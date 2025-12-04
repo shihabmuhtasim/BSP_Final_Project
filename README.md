@@ -41,14 +41,13 @@ A comprehensive notebook for training and evaluating multiple machine learning m
 * **Input:** `all_features.csv` (26 features) and `features_selected.csv` (16 features).
 * **Output:** Trained models, performance metrics, and visualizations comparing both feature sets.
 * **Models Trained:**
-    * Random Forest Classifier
-    * Gradient Boosting Classifier
-    * Support Vector Machine (SVM)
     * Logistic Regression
+    * Linear Discriminant Analysis (LDA)
     * K-Nearest Neighbors (KNN)
+    * Support Vector Machine (SVM)
 * **Key Features:**
-    * **Subject-Level Splitting:** Uses subject-level train/test split to prevent data leakage (ensures same subject doesn't appear in both train and test sets).
-    * **Feature Scaling:** Applies StandardScaler for models that require normalized features (SVM, Logistic Regression, KNN).
+    * **Subject-Level Splitting:** Uses subject-level train/test split to prevent data leakage (ensures same subject doesn't appear in both train and test sets). One subject is held out for testing.
+    * **Feature Scaling:** Applies StandardScaler to all features for all models to ensure consistent performance.
     * **Comprehensive Evaluation:**
         * Accuracy, Precision, Recall, F1-Score
         * ROC-AUC scores
@@ -56,9 +55,9 @@ A comprehensive notebook for training and evaluating multiple machine learning m
         * Confusion matrices
     * **Visualizations:**
         * Accuracy comparison charts (All Features vs Selected Features)
-        * Confusion matrices for best models
+        * Confusion matrices for all models (with best model highlighted)
         * ROC curves for all models
-        * Feature importance plots (Random Forest)
+        * Feature importance plots (Logistic Regression coefficients)
     * **Results Comparison:** Side-by-side comparison of model performance on both feature sets to determine which feature set yields better classification results.
 
 ---
