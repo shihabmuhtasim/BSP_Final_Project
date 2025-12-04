@@ -11,7 +11,7 @@ This script converts the raw, noisy sensor data into clean, synchronized signals
 * **Output:** Clean CSV files in `clean_data/` and a metadata index `clean_data_indexes.csv`.
 * **Key Operations:**
     * **Orientation Invariance:** Calculates Signal Vector Magnitude (SMV) to handle device rotation ($\sqrt{x^2+y^2+z^2}$).
-    * **Trimming:** Removes the first and last seconds (Fixed Window: 1s to 16s) to eliminate handling noise.
+    * **Trimming:** Removes the first and last seconds (Fixed Window: 2s to 16s) to eliminate handling noise.
     * **Interpolation:** Resamples all signals to a fixed **200Hz** frequency to correct for sensor jitter.
     * **Filtering:** Applies a 4th-order **Butterworth Low-Pass Filter** (20Hz cutoff) to remove high-frequency noise.
 
