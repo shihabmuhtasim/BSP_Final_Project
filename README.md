@@ -27,14 +27,11 @@ This notebook extracts scientific gait biomarkers from the clean signals.
         * *Biomarkers:* **Step Time Variability (CV)** using Peak Detection algorithms.
     * **Feature Selection:** Uses **Unsupervised Selection** (Variance Threshold + Correlation Filtering) to prevent data leakage.
 
-### 3. Hypothesis Validation (`manual_experiment.ipynb`)
-A statistical experiment to validate the core hypothesis without using "Black Box" Machine Learning.
-* **Hypothesis:** "Cognitive load increases step time irregularity."
-* **Method:** Analyzes the **Coefficient of Variation (CV)** of step times.
-* **Results:**
-    * Performs an Independent T-Test to check for statistical significance ($p < 0.05$).
-    * Visualizes class separation using density plots.
-    * Determines the optimal manual threshold for classification.
+### 3. Analysis of Features (`visuals.ipynb`)
+This notebook analyses the extracted features and creates visualization plots.
+* **Input:** `all_features.csv` and`features_selected.csv` (Tabular dataset ready for Machine Learning. With all extracted features and some feature selection).
+* **Output:** Plots and insights about the features. 
+
 
 ### 4. Machine Learning Model Training (`model_training.ipynb`)
 A comprehensive notebook for training and evaluating multiple machine learning models to classify walking conditions.
