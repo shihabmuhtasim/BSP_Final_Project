@@ -43,14 +43,9 @@ A comprehensive notebook for training and evaluating multiple machine learning m
     * K-Nearest Neighbors (KNN)
     * Support Vector Machine (SVM)
 * **Key Features:**
-    * **Subject-Level Splitting:** Uses subject-level train/test split to prevent data leakage (ensures same subject doesn't appear in both train and test sets). One subject is held out for testing.
+    * **Subject-Level Splitting:** Uses subject-level train/test split to prevent data leakage (ensures same subject doesn't appear in both train and test sets). One subject is randomly held out for testing.
     * **Feature Scaling:** Applies StandardScaler to all features for all models to ensure consistent performance.
     * **Comprehensive Evaluation:**
-        * Accuracy, Precision, Recall, F1-Score
-        * ROC-AUC scores
-        * 5-fold Cross-Validation
-        * Confusion matrices
-    * **Visualizations:**
         * Accuracy comparison charts (All Features vs Selected Features)
         * Confusion matrices for all models (with best model highlighted)
         * ROC curves for all models
@@ -73,16 +68,16 @@ Data was collected using a smartphone attached to the subject's lower back.
 To generate the `clean_data/` folder, run the processing script. It applies the following chain:
 1.  **Load:** Reads raw CSVs and parses Subject ID/Label from filenames.
 2.  **Magnitude:** $SMV = \sqrt{A_x^2 + A_y^2 + A_z^2}$.
-3.  **Trim:** Cuts exactly from $t=1.0s$ to $t=16.0s$.
+3.  **Trim:** Cuts exactly from $t=2.0s$ to $t=17.0s$.
 4.  **Resample:** Interpolates signals onto a perfect `0.005s` time grid (200Hz).
 5.  **Filter:** `scipy.signal.filtfilt` (Low-pass, 20Hz, 4th order).
 6.  **Merge:** Aligns Accel and Gyro data into a single dataframe.
 
 ### Step 3: Feature Extraction
 To generate `features_selected.csv`, run the engineering script.
-1.  **Segmentation:** 15s signals $\rightarrow$ 3s windows (50% overlap).
+1.  **Segmentation:** 15s signals $\rightarrow$ 3s windows (25% overlap).
 2.  **Extraction:** Python functions calculate 15+ metrics per window.
-3.  **Selection:** Features with 0 variance or >95% correlation are dropped automatically.
+3.  **Selection:** Features with 0 variance or >90% correlation are dropped automatically.
 
 ## Usage
 
@@ -93,5 +88,5 @@ To generate `features_selected.csv`, run the engineering script.
 2.  **Run Pipeline:**
     * Run `data_processing.ipynb` to clean raw data.
     * Run `feature_engineering.ipynb` to create the dataset.
-    * Run `manual_experiment.ipynb` to see statistical validation.
+    * Run `visuals.ipynb` to visualize the signals and features.
     * Run `model_training.ipynb` to train and evaluate machine learning models on both feature sets.
