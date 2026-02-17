@@ -1,5 +1,5 @@
-<img width="1536" height="1024" alt="gait-dualtask-cover" src="https://github.com/user-attachments/assets/8945cfe8-ed46-465c-894c-989cf636ca1d" /># Gait Analysis under Dual-Task Conditions using Smartphone Sensors
-## BSP_Final_Project
+## Gait Analysis under Dual-Task Conditions using Smartphone Sensors
+
 <img width="1536" height="1024" alt="gait-dualtask-cover" src="https://github.com/user-attachments/assets/5f66f1bd-da6b-4a77-8ccc-86c4ddb6aa02" />
 
 This project implements a complete Biomedical Signal Processing (BSP) pipeline to analyze gait patterns. The objective is to differentiate between **Normal Walking** and walking while performing a **Complex Cognitive Task** (Dual-Task paradigm) using accelerometer and gyroscope data collected from a smartphone.
